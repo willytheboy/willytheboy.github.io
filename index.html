@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>willytheboy — projects</title>
+<meta name="description" content="Index of all GitHub projects by willytheboy: hospitality tech, AI tooling, music studios, loyalty platforms, and more.">
+<style>
+  :root {
+    --bg: #0B1820;
+    --surface: #11242E;
+    --surface-2: #16313D;
+    --border: #1F3D4B;
+    --text: #E5E7EB;
+    --text-dim: #93A4AE;
+    --text-faint: #5E7480;
+    --accent: #4FB6E8;
+    --accent-2: #66D9C7;
+    --green: #10B981;
+    --amber: #F59E0B;
+    --gray: #6B7280;
+    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+    --radius: 10px;
+  }
+  [data-theme="light"] {
+    --bg: #F8F6F1;
+    --surface: #FFFFFF;
+    --surface-2: #F3EFE5;
+    --border: #E5E0D4;
+    --text: #1a1a1a;
+    --text-dim: #4b5563;
+    --text-faint: #9ca3af;
+    --accent: #0A4D68;
+    --accent-2: #088395;
+    --shadow: 0 2px 12px rgba(10,77,104,0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 64px 24px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .hero h1 { font-size: 40px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .hero .handle { color: var(--accent); font-weight: 400; }
+  .hero p.lede { margin: 0; color: var(--text-dim); font-size: 17px; max-width: 640px; }
+  .hero-meta { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--text-faint); }
+  .hero-meta strong { color: var(--text); font-weight: 600; }
+  .theme-toggle {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+  }
+  .controls-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .search {
+    flex: 1; min-width: 240px;
+    position: relative;
+  }
+  .search input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px 10px 38px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search input:focus { border-color: var(--accent); }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-faint); width: 16px; height: 16px; }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .pill:hover { color: var(--text); }
+  .pill[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  main { padding: 32px 0 80px; }
+
+  section.category { margin-bottom: 48px; scroll-margin-top: 80px; }
+  .cat-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 0 24px 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .cat-head h2 {
+    font-size: 22px; font-weight: 700; margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .cat-head .count {
+    color: var(--text-faint);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    padding: 0 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex; flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s, transform 0.15s;
+    position: relative;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .card-head { display: flex; align-items: center; gap: 8px; }
+  .card-head .name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .card-head .name a { color: inherit; }
+  .card-head .name a:hover { color: var(--accent); text-decoration: none; }
+  .vis {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .vis-public { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+  .vis-private { color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+  .archived { color: var(--gray); background: color-mix(in srgb, var(--gray) 14%, transparent); }
+
+  .desc {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.5;
+    flex-grow: 1;
+    min-height: 0;
+  }
+  .desc.empty { color: var(--text-faint); font-style: italic; }
+
+  .card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+  .lang { display: inline-flex; align-items: center; gap: 5px; color: var(--text-dim); }
+  .lang .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .date { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+  .demo-link {
+    margin-left: auto;
+    color: var(--accent-2);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .demo-link:hover { text-decoration: none; color: var(--accent); }
+
+  .no-results {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--text-faint);
+  }
+  .no-results strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 16px; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+  footer a { color: var(--text-dim); }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .hero { padding: 40px 16px 24px; }
+    .hero h1 { font-size: 30px; }
+    .wrap, .controls, .cat-head, .grid { padding-left: 16px; padding-right: 16px; }
+    .grid { padding: 0 16px; }
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>willytheboy<span class="handle"> / projects</span></h1>
+      <p class="lede">A hand-curated index of every repo I've shipped — hospitality tech, AI tooling, music studios, loyalty platforms, family heritage work, and the long tail of experiments.</p>
+      <div class="hero-meta">
+        <span><strong id="stat-total">0</strong> repos</span>
+        <span><strong id="stat-public">0</strong> public</span>
+        <span><strong id="stat-private">0</strong> private</span>
+        <span><strong id="stat-cats">0</strong> categories</span>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">Switch to light</button>
+  </div>
+</header>
+
+<nav class="controls">
+  <div class="controls-inner">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="q" placeholder="Search repos by name, description, or language..." autocomplete="off">
+    </div>
+    <div class="filter-pills" role="group" aria-label="Filter">
+      <button class="pill" data-filter="all" aria-pressed="true">All</button>
+      <button class="pill" data-filter="public" aria-pressed="false">Public</button>
+      <button class="pill" data-filter="private" aria-pressed="false">Private</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+  <p>Built and maintained by <a href="https://github.com/willytheboy">@willytheboy</a> &middot; Source: <a href="https://github.com/willytheboy/willytheboy.github.io">willytheboy.github.io</a> &middot; <span id="updated">Last updated</span></p>
+</footer>
+
+<script id="repos-data" type="application/json">[{"description":"Windows PowerShell + WPF dashboard for AI-assisted file organization, declutter, and drive management","homepageUrl":"","isArchived":false,"isFork":false,"name":"drive-organizer","primaryLanguage":{"name":"PowerShell"},"pushedAt":"2026-05-15T07:45:28Z","stargazerCount":0,"url":"https://github.com/willytheboy/drive-organizer","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"suno-muse-forge","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-05-12T14:45:04Z","stargazerCount":0,"url":"https://github.com/willytheboy/suno-muse-forge","visibility":"PRIVATE"},{"description":"","homepageUrl":"https://prompt-muse-suno.vercel.app","isArchived":false,"isFork":false,"name":"prompt-muse-suno","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2026-05-10T18:17:03Z","stargazerCount":0,"url":"https://github.com/willytheboy/prompt-muse-suno","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"fnb-management-suite-","primaryLanguage":null,"pushedAt":"2026-05-07T12:00:35Z","stargazerCount":0,"url":"https://github.com/willytheboy/fnb-management-suite-","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"claude_automation","primaryLanguage":null,"pushedAt":"2026-05-06T16:41:54Z","stargazerCount":0,"url":"https://github.com/willytheboy/claude_automation","visibility":"PRIVATE"},{"description":"Magnus — multi-agent AI coding cockpit + central MCP hub","homepageUrl":"","isArchived":false,"isFork":false,"name":"magnus","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-05-05T14:35:48Z","stargazerCount":0,"url":"https://github.com/willytheboy/magnus","visibility":"PRIVATE"},{"description":"promo automation","homepageUrl":"https://creative-studio-full.vercel.app","isArchived":false,"isFork":false,"name":"creative-studio-full","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-29T13:08:26Z","stargazerCount":0,"url":"https://github.com/willytheboy/creative-studio-full","visibility":"PUBLIC"},{"description":"Dar Abu Nassar Family Heritage Platform","homepageUrl":"https://dar-abu-nassar.vercel.app","isArchived":false,"isFork":false,"name":"dar-abu-nassar","primaryLanguage":{"name":"HTML"},"pushedAt":"2026-04-28T21:04:09Z","stargazerCount":0,"url":"https://github.com/willytheboy/dar-abu-nassar","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"beachclub-pos","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-28T20:30:02Z","stargazerCount":0,"url":"https://github.com/willytheboy/beachclub-pos","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"recipe-book-from-icloud","primaryLanguage":{"name":"Python"},"pushedAt":"2026-04-28T14:13:53Z","stargazerCount":0,"url":"https://github.com/willytheboy/recipe-book-from-icloud","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"rosetta-flow","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-27T14:26:47Z","stargazerCount":0,"url":"https://github.com/willytheboy/rosetta-flow","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"kitchen-chef-recipes","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-27T11:18:12Z","stargazerCount":0,"url":"https://github.com/willytheboy/kitchen-chef-recipes","visibility":"PRIVATE"},{"description":"","homepageUrl":"https://workspace-audit-tau.vercel.app","isArchived":false,"isFork":false,"name":"workspace-audit","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2026-04-19T10:22:47Z","stargazerCount":0,"url":"https://github.com/willytheboy/workspace-audit","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"health-compass-44","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-16T06:55:16Z","stargazerCount":0,"url":"https://github.com/willytheboy/health-compass-44","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"remix-of-remix-of-pixel-perfect-45","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-15T11:52:01Z","stargazerCount":0,"url":"https://github.com/willytheboy/remix-of-remix-of-pixel-perfect-45","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"domain-canvas-dash","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-15T07:02:00Z","stargazerCount":0,"url":"https://github.com/willytheboy/domain-canvas-dash","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"sporting-club-fnb","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-04-10T10:30:20Z","stargazerCount":0,"url":"https://github.com/willytheboy/sporting-club-fnb","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"CLAUDE-DEVFORGE","primaryLanguage":null,"pushedAt":"2026-04-07T14:28:27Z","stargazerCount":0,"url":"https://github.com/willytheboy/CLAUDE-DEVFORGE","visibility":"PUBLIC"},{"description":"Claude Code automation package - workspace reorganization, P0 deployment, file consolidation scripts","homepageUrl":"","isArchived":false,"isFork":false,"name":"workspace-reorganization","primaryLanguage":null,"pushedAt":"2026-04-04T15:18:12Z","stargazerCount":0,"url":"https://github.com/willytheboy/workspace-reorganization","visibility":"PUBLIC"},{"description":"Sporting Club SAL - F&B Management System","homepageUrl":"","isArchived":false,"isFork":false,"name":"fnb-suite","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-03-25T14:53:33Z","stargazerCount":0,"url":"https://github.com/willytheboy/fnb-suite","visibility":"PRIVATE"},{"description":"Dar Abu Nassar React/Vite rebuild","homepageUrl":"https://dar-abu-nassar-v2.vercel.app","isArchived":false,"isFork":false,"name":"dar-abu-nassar-v2","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2026-03-22T08:20:06Z","stargazerCount":0,"url":"https://github.com/willytheboy/dar-abu-nassar-v2","visibility":"PRIVATE"},{"description":"Feluka Express Mediterranean Digital Menu - coastal aesthetic, admin panel, JSON export, QR-code accessible","homepageUrl":"","isArchived":false,"isFork":false,"name":"feluka-digital-menu","primaryLanguage":null,"pushedAt":"2026-03-18T14:25:11Z","stargazerCount":0,"url":"https://github.com/willytheboy/feluka-digital-menu","visibility":"PUBLIC"},{"description":"Sporting Club Restaurant/Bar Operations Console - 15+ module POS, orders, kitchen display, tables, reservations, staff, inventory, CRM, analytics","homepageUrl":"","isArchived":false,"isFork":false,"name":"sc-ops-console","primaryLanguage":null,"pushedAt":"2026-03-18T14:18:37Z","stargazerCount":0,"url":"https://github.com/willytheboy/sc-ops-console","visibility":"PUBLIC"},{"description":"Sporting Club Membership Calculator 2026","homepageUrl":"","isArchived":false,"isFork":false,"name":"sc-membership-suite","primaryLanguage":null,"pushedAt":"2026-03-18T13:18:49Z","stargazerCount":0,"url":"https://github.com/willytheboy/sc-membership-suite","visibility":"PRIVATE"},{"description":"MetabolicFlow — fiber-first food sequencing & metabolic optimization app","homepageUrl":"","isArchived":false,"isFork":false,"name":"MetabolicFlow","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2026-03-14T09:32:57Z","stargazerCount":0,"url":"https://github.com/willytheboy/MetabolicFlow","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"Claude_AI","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-03-11T23:48:01Z","stargazerCount":0,"url":"https://github.com/willytheboy/Claude_AI","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"clone-of-loyalty-link-forge-final","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2026-02-03T08:36:40Z","stargazerCount":0,"url":"https://github.com/willytheboy/clone-of-loyalty-link-forge-final","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"Claude_code","primaryLanguage":null,"pushedAt":"2026-01-29T07:00:31Z","stargazerCount":0,"url":"https://github.com/willytheboy/Claude_code","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"display-tv_01","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-12-05T23:39:39Z","stargazerCount":0,"url":"https://github.com/willytheboy/display-tv_01","visibility":"PRIVATE"},{"description":"Suno Music Companion ","homepageUrl":"","isArchived":false,"isFork":false,"name":"SUNO-Prompt-Studio-X","primaryLanguage":null,"pushedAt":"2025-12-05T08:47:55Z","stargazerCount":0,"url":"https://github.com/willytheboy/SUNO-Prompt-Studio-X","visibility":"PRIVATE"},{"description":"Suno Music Companion","homepageUrl":"","isArchived":false,"isFork":false,"name":"SUNO-companion-5.0-Studio","primaryLanguage":null,"pushedAt":"2025-11-29T17:18:54Z","stargazerCount":0,"url":"https://github.com/willytheboy/SUNO-companion-5.0-Studio","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"SUNO_2025_v4","primaryLanguage":null,"pushedAt":"2025-10-26T13:10:32Z","stargazerCount":0,"url":"https://github.com/willytheboy/SUNO_2025_v4","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"loyalty-link-forge-final-22","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-09-29T07:47:34Z","stargazerCount":0,"url":"https://github.com/willytheboy/loyalty-link-forge-final-22","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"loyalty-export-92","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-09-28T21:10:31Z","stargazerCount":0,"url":"https://github.com/willytheboy/loyalty-export-92","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"loyalty-export","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-09-27T09:40:21Z","stargazerCount":0,"url":"https://github.com/willytheboy/loyalty-export","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"smart-dish-flow","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-09-24T07:52:48Z","stargazerCount":0,"url":"https://github.com/willytheboy/smart-dish-flow","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"venue-tix-hub","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-09-02T12:07:25Z","stargazerCount":0,"url":"https://github.com/willytheboy/venue-tix-hub","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"waiter-magic-basket-v1","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-08-20T12:04:35Z","stargazerCount":0,"url":"https://github.com/willytheboy/waiter-magic-basket-v1","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"FNB","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2025-08-19T19:17:22Z","stargazerCount":0,"url":"https://github.com/willytheboy/FNB","visibility":"PRIVATE"},{"description":"Adaptive long–short trading system with regime-aware allocation and risk overlays.","homepageUrl":"","isArchived":false,"isFork":false,"name":"atlas-ls","primaryLanguage":{"name":"Python"},"pushedAt":"2025-08-17T11:10:53Z","stargazerCount":0,"url":"https://github.com/willytheboy/atlas-ls","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"waiter-magic-basket","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-08-09T20:02:59Z","stargazerCount":0,"url":"https://github.com/willytheboy/waiter-magic-basket","visibility":"PRIVATE"},{"description":"","homepageUrl":"https://order-swift-touch.vercel.app","isArchived":false,"isFork":false,"name":"order-swift-touch","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-08-09T08:11:58Z","stargazerCount":0,"url":"https://github.com/willytheboy/order-swift-touch","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"SUNO-promptStudio-X","primaryLanguage":{"name":"HTML"},"pushedAt":"2025-07-31T15:17:30Z","stargazerCount":0,"url":"https://github.com/willytheboy/SUNO-promptStudio-X","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"insta-schedule-creator","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-07-30T05:18:10Z","stargazerCount":0,"url":"https://github.com/willytheboy/insta-schedule-creator","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"TV-Display","primaryLanguage":null,"pushedAt":"2025-06-01T09:46:31Z","stargazerCount":0,"url":"https://github.com/willytheboy/TV-Display","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"mediatemplateeditor","primaryLanguage":null,"pushedAt":"2025-05-26T11:11:45Z","stargazerCount":0,"url":"https://github.com/willytheboy/mediatemplateeditor","visibility":"PRIVATE"},{"description":"","homepageUrl":"replit.com/@willytheboy/OrderTrackPro","isArchived":false,"isFork":false,"name":"OrderTrackPro","primaryLanguage":null,"pushedAt":"2025-04-15T20:34:43Z","stargazerCount":0,"url":"https://github.com/willytheboy/OrderTrackPro","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"table-ready-alert","primaryLanguage":{"name":"TypeScript"},"pushedAt":"2025-04-12T07:40:44Z","stargazerCount":0,"url":"https://github.com/willytheboy/table-ready-alert","visibility":"PRIVATE"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"Juice-Bar-v4","primaryLanguage":{"name":"HTML"},"pushedAt":"2024-06-18T16:19:01Z","stargazerCount":0,"url":"https://github.com/willytheboy/Juice-Bar-v4","visibility":"PUBLIC"},{"description":"","homepageUrl":"","isArchived":false,"isFork":false,"name":"Juice-Bar-v3","primaryLanguage":{"name":"HTML"},"pushedAt":"2024-06-16T09:06:12Z","stargazerCount":0,"url":"https://github.com/willytheboy/Juice-Bar-v3","visibility":"PUBLIC"},{"description":"Juice Bar at Sporting Club","homepageUrl":"","isArchived":false,"isFork":false,"name":"Juice-Bar-v2","primaryLanguage":null,"pushedAt":"2024-06-13T10:35:49Z","stargazerCount":0,"url":"https://github.com/willytheboy/Juice-Bar-v2","visibility":"PRIVATE"},{"description":"Juice Bar at Sporting Club","homepageUrl":"","isArchived":false,"isFork":false,"name":"Juice-Bar-v1","primaryLanguage":null,"pushedAt":"2024-06-13T10:35:27Z","stargazerCount":0,"url":"https://github.com/willytheboy/Juice-Bar-v1","visibility":"PRIVATE"},{"description":"Juice Bar at Sporting Club","homepageUrl":"","isArchived":false,"isFork":false,"name":"Juice-Bar","primaryLanguage":{"name":"JavaScript"},"pushedAt":"2024-06-13T09:47:16Z","stargazerCount":0,"url":"https://github.com/willytheboy/Juice-Bar","visibility":"PUBLIC"}]</script>
+
+<script>
+// Manual categorization (since GitHub doesn't know what your projects are about).
+// Add new repos here when you create them. Anything not listed falls into "Other / Experiments".
+const CATEGORIES = [
+  {
+    id: "sporting",
+    title: "Sporting Club & Hospitality",
+    desc: "The flagship business: F&B operations, membership, ops console, drive organization, juice bar versions.",
+    repos: [
+      "drive-organizer",
+      "sc-ops-console",
+      "beachclub-pos",
+      "sc-membership-suite",
+      "sporting-club-fnb",
+      "fnb-suite",
+      "fnb-management-suite-",
+      "FNB",
+      "Juice-Bar-v4",
+      "Juice-Bar-v3",
+      "Juice-Bar-v2",
+      "Juice-Bar-v1",
+      "Juice-Bar"
+    ]
+  },
+  {
+    id: "fnb",
+    title: "F&B / Restaurant Tech",
+    desc: "Menus, ordering flows, kitchen displays, and recipe management beyond the core Sporting Club business.",
+    repos: [
+      "feluka-digital-menu",
+      "smart-dish-flow",
+      "order-swift-touch",
+      "waiter-magic-basket",
+      "waiter-magic-basket-v1",
+      "OrderTrackPro",
+      "table-ready-alert",
+      "kitchen-chef-recipes",
+      "recipe-book-from-icloud",
+      "venue-tix-hub"
+    ]
+  },
+  {
+    id: "ai",
+    title: "AI / Claude Tooling",
+    desc: "Agentic coding, automation packages, MCP servers, and Claude Code workflows.",
+    repos: [
+      "magnus",
+      "claude_automation",
+      "CLAUDE-DEVFORGE",
+      "Claude_AI",
+      "Claude_code",
+      "workspace-audit",
+      "workspace-reorganization"
+    ]
+  },
+  {
+    id: "music",
+    title: "Music & SUNO",
+    desc: "Suno prompt studios, lyric-and-style companions, and iterations of the prompt-craft toolkit.",
+    repos: [
+      "suno-muse-forge",
+      "prompt-muse-suno",
+      "SUNO-promptStudio-X",
+      "SUNO-Prompt-Studio-X",
+      "SUNO-companion-5.0-Studio",
+      "SUNO_2025_v4"
+    ]
+  },
+  {
+    id: "loyalty",
+    title: "Loyalty & CRM",
+    desc: "Loyalty programs, member exports, and link-forge experiments.",
+    repos: [
+      "loyalty-link-forge-final-22",
+      "loyalty-export-92",
+      "loyalty-export",
+      "clone-of-loyalty-link-forge-final"
+    ]
+  },
+  {
+    id: "marketing",
+    title: "Creative & Marketing Automation",
+    desc: "Promo automation, social scheduling, media template editors.",
+    repos: [
+      "creative-studio-full",
+      "insta-schedule-creator",
+      "mediatemplateeditor"
+    ]
+  },
+  {
+    id: "health",
+    title: "Health & Lifestyle",
+    desc: "Nutrition tracking, food sequencing, personal health compass tools.",
+    repos: [
+      "MetabolicFlow",
+      "health-compass-44"
+    ]
+  },
+  {
+    id: "heritage",
+    title: "Family Heritage",
+    desc: "Dar Abu Nassar family platform — original build and React/Vite rebuild.",
+    repos: [
+      "dar-abu-nassar",
+      "dar-abu-nassar-v2"
+    ]
+  },
+  {
+    id: "finance",
+    title: "Trading & Finance",
+    desc: "Quant systems, market regime detection, risk overlays.",
+    repos: [
+      "atlas-ls"
+    ]
+  },
+  {
+    id: "displays",
+    title: "Displays & Signage",
+    desc: "TV-display dashboards and venue signage editors.",
+    repos: [
+      "TV-Display",
+      "display-tv_01"
+    ]
+  },
+  {
+    id: "experiments",
+    title: "Experiments & Misc",
+    desc: "Translation flows, dashboard mockups, and one-off prototypes.",
+    repos: [
+      "rosetta-flow",
+      "domain-canvas-dash",
+      "remix-of-remix-of-pixel-perfect-45"
+    ]
+  }
+];
+
+const LANG_COLORS = {
+  "TypeScript": "#3178C6",
+  "JavaScript": "#F7DF1E",
+  "Python": "#3572A5",
+  "HTML": "#E34F26",
+  "CSS": "#1572B6",
+  "PowerShell": "#012456",
+  "Shell": "#89e051",
+  "Go": "#00ADD8",
+  "Rust": "#DEA584",
+  "Ruby": "#701516",
+  "Java": "#B07219",
+  "C#": "#178600",
+  "Swift": "#F05138",
+  "Vue": "#41B883",
+  "Markdown": "#083FA1"
+};
+
+const repos = JSON.parse(document.getElementById("repos-data").textContent);
+
+function relTime(iso) {
+  const d = new Date(iso);
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  if (days < 1) return "today";
+  if (days < 2) return "yesterday";
+  if (days < 30) return days + " days ago";
+  if (days < 60) return "a month ago";
+  if (days < 365) return Math.floor(days / 30) + " months ago";
+  if (days < 730) return "a year ago";
+  return Math.floor(days / 365) + " years ago";
+}
+
+function escapeHtml(s) {
+  if (!s) return "";
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function buildCard(repo) {
+  const lang = repo.primaryLanguage ? repo.primaryLanguage.name : null;
+  const color = lang && LANG_COLORS[lang] ? LANG_COLORS[lang] : "#6b7280";
+  const vis = repo.visibility === "PUBLIC" ? "public" : "private";
+  const visBadge = vis === "public"
+    ? '<span class="vis vis-public" title="Public">Public</span>'
+    : '<span class="vis vis-private" title="Private (link 404s for non-collaborators)">Private</span>';
+  const archBadge = repo.isArchived ? '<span class="vis archived" title="Archived">Archived</span>' : "";
+  const desc = repo.description
+    ? `<div class="desc">${escapeHtml(repo.description)}</div>`
+    : `<div class="desc empty">No description provided.</div>`;
+  const langTag = lang
+    ? `<span class="lang"><span class="dot" style="background:${color}"></span>${escapeHtml(lang)}</span>`
+    : "";
+  const demo = repo.homepageUrl
+    ? `<a href="${repo.homepageUrl.startsWith("http") ? repo.homepageUrl : "https://" + repo.homepageUrl}" target="_blank" rel="noopener" class="demo-link">Live demo &rarr;</a>`
+    : "";
+  return `
+    <div class="card" data-name="${escapeHtml(repo.name.toLowerCase())}" data-desc="${escapeHtml((repo.description || "").toLowerCase())}" data-lang="${escapeHtml((lang || "").toLowerCase())}" data-vis="${vis}">
+      <div class="card-head">
+        <div class="name"><a href="${repo.url}" target="_blank" rel="noopener">${escapeHtml(repo.name)}</a></div>
+        ${visBadge}
+        ${archBadge}
+      </div>
+      ${desc}
+      <div class="card-foot">
+        ${langTag}
+        <span class="date">${relTime(repo.pushedAt)}</span>
+        ${demo}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const main = document.getElementById("main");
+  const seen = new Set();
+  const byName = new Map(repos.map(r => [r.name, r]));
+  let html = "";
+  let renderedCats = 0;
+  for (const cat of CATEGORIES) {
+    const items = cat.repos.map(n => byName.get(n)).filter(Boolean);
+    if (items.length === 0) continue;
+    items.forEach(r => seen.add(r.name));
+    renderedCats++;
+    html += `
+      <section class="category" id="cat-${cat.id}" data-cat="${cat.id}">
+        <div class="cat-head">
+          <h2>${escapeHtml(cat.title)}</h2>
+          <span class="count">${items.length} repo${items.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="grid">
+          ${items.map(buildCard).join("")}
+        </div>
+      </section>
+    `;
+  }
+  // Catch any repo that wasn't categorized (so new repos don't disappear)
+  const uncategorized = repos.filter(r => !seen.has(r.name));
+  if (uncategorized.length > 0) {
+    renderedCats++;
+    html += `
+      <section class="category" id="cat-uncategorized" data-cat="uncategorized">
+        <div class="cat-head">
+          <h2>Other / Uncategorized</h2>
+          <span class="count">${uncategorized.length} repo${uncategorized.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="grid">
+          ${uncategorized.map(buildCard).join("")}
+        </div>
+      </section>
+    `;
+  }
+  html += `<div class="no-results" id="empty" style="display:none"><strong>No matches.</strong>Try a different search term or pick a different filter.</div>`;
+  main.innerHTML = html;
+  // Stats
+  document.getElementById("stat-total").textContent = repos.length;
+  document.getElementById("stat-public").textContent = repos.filter(r => r.visibility === "PUBLIC").length;
+  document.getElementById("stat-private").textContent = repos.filter(r => r.visibility === "PRIVATE").length;
+  document.getElementById("stat-cats").textContent = renderedCats;
+  // Last-updated footer
+  const newest = repos.map(r => new Date(r.pushedAt).getTime()).reduce((a, b) => Math.max(a, b), 0);
+  if (newest > 0) {
+    document.getElementById("updated").textContent = "Last updated " + new Date(newest).toISOString().slice(0, 10);
+  }
+}
+
+let currentFilter = "all";
+let currentQuery = "";
+function applyFilters() {
+  const q = currentQuery.trim().toLowerCase();
+  const cards = document.querySelectorAll(".card");
+  const cats = document.querySelectorAll("section.category");
+  cards.forEach(c => {
+    const vis = c.dataset.vis;
+    const name = c.dataset.name;
+    const desc = c.dataset.desc;
+    const lang = c.dataset.lang;
+    const matchVis = currentFilter === "all" || vis === currentFilter;
+    const matchQuery = !q || name.includes(q) || desc.includes(q) || lang.includes(q);
+    c.style.display = (matchVis && matchQuery) ? "" : "none";
+  });
+  let anyVisible = false;
+  cats.forEach(s => {
+    const visible = s.querySelectorAll(".card:not([style*='display: none'])").length;
+    s.style.display = visible > 0 ? "" : "none";
+    if (visible > 0) anyVisible = true;
+    const countEl = s.querySelector(".count");
+    if (countEl) {
+      countEl.textContent = visible + " repo" + (visible === 1 ? "" : "s");
+    }
+  });
+  document.getElementById("empty").style.display = anyVisible ? "none" : "block";
+}
+
+document.getElementById("q").addEventListener("input", (e) => {
+  currentQuery = e.target.value;
+  applyFilters();
+});
+
+document.querySelectorAll(".pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", "false"));
+    p.setAttribute("aria-pressed", "true");
+    currentFilter = p.dataset.filter;
+    applyFilters();
+  });
+});
+
+// Theme toggle (persisted in localStorage where available)
+const btn = document.getElementById("themeBtn");
+function setTheme(t) {
+  document.body.setAttribute("data-theme", t);
+  btn.textContent = (t === "dark") ? "Switch to light" : "Switch to dark";
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+try {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") setTheme(saved);
+} catch (e) {}
+btn.addEventListener("click", () => {
+  setTheme(document.body.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+
+render();
+</script>
+</body>
+</html>
